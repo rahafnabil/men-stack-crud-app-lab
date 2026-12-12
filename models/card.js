@@ -6,7 +6,7 @@ const cardSchema = new mongoose.Schema({
     packages: [
         {
             Name:{type:String,required:true},
-            price:{type:Number,required:true},
+            price:{type:Number,min:0,required:true},
             quantity:{type:Number,min:0,required:true}
         }
     ],

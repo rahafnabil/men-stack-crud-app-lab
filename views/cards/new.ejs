@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Add new card</title>
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h2>Add a new card</h2>
+    <form action="/cards" method="POST" >
+        <label for="name">Card Name:</label>
+        <input type="text" name="name" id="name">
+        <br>
+        <label for="image">Card image:</label>
+        <input type="text" id="image" name="image">
+        <h3>Card Packages</h3>
+        <div id="packages">
+            <div id="packages-container">
+                
+
+            </div>
+            <button type="button" id="addbtn">add package</button>
+            
+        </div>
+
+    </form>
+    <script>
+        const addPackageBtn=document.querySelector('#addbtn')
+        const packageCont=document.querySelector('#packages-container')
+        let index=0
+        addPackageBtn.addEventListener('click',()=>{
+            const packagediv=document.createElement('div')
+            packagediv.classname='package-holder'
+            packagediv.innerHTML=(`
+                
+                <label for="package-name-${index}">Name:</label>
+                <input type="text" id="package-name-${index}" name="package[${index}].[Name]">
+                <br>
+                <label for="package-price-${index}">Price:</label>
+                <input type="number" id="package-price-${index}" name="package[${index}].[price]"><span>BHD</span>
+                <br>
+                <label for="package-quantity-${index}">Quantity:</label>
+                <input type="number" id="package-quantity-${index}" name="package[${index}].[quntity]">
+                <br>
+                <br>`
+            )
+            packageCont.appendChild(packagediv)
+            console.log(index)
+            index++
+                
+        })
+        //will add a delete button after ensuring the card addition (as whole) works
+    </script>
+    
+</body>
+</html>

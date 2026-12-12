@@ -26,7 +26,15 @@ app.use(morgan('dev'))//for method type and status etc info after using crud
 app.use(express.urlencoded({extanded: false}))//for parsing jsons from form
 app.use(express.static('public'))//serve static files from public(by name)
 app.use(methodOverride('_method'))//defining the keyword we are going to use to override the method 
+///////////////////
 
+//routes
+app.get(('/'),(req,res)=>{
+    res.render('home.ejs')
+})
+app.get(('/cards/new'),(req,res)=>{
+    res.render('cards/new.ejs')
+})
 
 
 
