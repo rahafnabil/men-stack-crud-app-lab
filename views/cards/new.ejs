@@ -22,35 +22,48 @@
 
             </div>
             <button type="button" id="addbtn">add package</button>
+            <button type="button" id="deletebtn">delete lastest package</button>
             
         </div>
+        <button type="submit">Add Card</button>
 
     </form>
     <script>
         const addPackageBtn=document.querySelector('#addbtn')
         const packageCont=document.querySelector('#packages-container')
+        const deletePackageBtn=document.querySelector('#deletebtn')
         let index=0
         addPackageBtn.addEventListener('click',()=>{
             const packagediv=document.createElement('div')
-            packagediv.classname='package-holder'
+            packagediv.className=`package-holder-${index}`
             packagediv.innerHTML=(`
                 
                 <label for="package-name-${index}">Name:</label>
-                <input type="text" id="package-name-${index}" name="package[${index}].[Name]">
+                <input type="text" id="package-name-${index}" name="packages[${index}][Name]">
                 <br>
                 <label for="package-price-${index}">Price:</label>
-                <input type="number" id="package-price-${index}" name="package[${index}].[price]"><span>BHD</span>
+                <input step="any" type="number" id="package-price-${index}" name="packages[${index}][price]"><span>BHD</span>
                 <br>
                 <label for="package-quantity-${index}">Quantity:</label>
-                <input type="number" id="package-quantity-${index}" name="package[${index}].[quntity]">
+                <input step="any" type="number" id="package-quantity-${index}" name="packages[${index}][quantity]">
                 <br>
                 <br>`
             )
             packageCont.appendChild(packagediv)
             console.log(index)
             index++
-                
+            
+        });
+        deletePackageBtn.addEventListener('click',()=>{
+            if(index>0){
+                index--
+                document.querySelector(`.package-holder-${index}`)?.remove();
+            }
+            console.log(index)
+            
         })
+
+        
         //will add a delete button after ensuring the card addition (as whole) works
     </script>
     

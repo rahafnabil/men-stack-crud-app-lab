@@ -12,6 +12,6 @@ const cardSchema = new mongoose.Schema({
     ],
 }, { timestamps: true })
 
-const Card = mongoose.model('Card', cardSchema)
+const Cards = mongoose.model('Cards', cardSchema)
 
-module.exports = Card
+module.exports = Cards

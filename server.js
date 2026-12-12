@@ -12,7 +12,7 @@ const morgan = require('morgan')
 //
 const methodOverride = require('method-override')
 //
-const Card = require('./models/card')
+const Card = require('./models/cards')
 // 
 
 //database connection 
@@ -23,7 +23,7 @@ mongoose.connection.on('connected',()=>{
 //
 //defining the features used by the app
 app.use(morgan('dev'))//for method type and status etc info after using crud
-app.use(express.urlencoded({extanded: false}))//for parsing jsons from form
+app.use(express.urlencoded({extanded: true}))//for parsing jsons from form
 app.use(express.static('public'))//serve static files from public(by name)
 app.use(methodOverride('_method'))//defining the keyword we are going to use to override the method 
 ///////////////////
@@ -33,10 +33,36 @@ app.get(('/'),(req,res)=>{
     res.render('home.ejs')
 })
 app.get(('/cards/new'),(req,res)=>{
+    res.render('cards/index.ejs')
+})
+
+app.get(('/cards/new'),(req,res)=>{
     res.render('cards/new.ejs')
 })
 
+app.post('/cards', async (req, res) => {
+    const packages = [];
 
+    let index = 0;
+
+    while (req.body[`packages[${index}][Name]`] !== undefined) {
+        packages.push({
+            Name: req.body[`packages[${index}][Name]`],
+            price: Number(req.body[`packages[${index}][price]`]),
+            quantity: Number(req.body[`packages[${index}][quantity]`])
+        });
+
+        index++;
+    }
+    const newCard = await Card.create({
+        name: req.body.name,
+        image: req.body.image,
+        packages: packages
+    });
+
+    console.log(newCard);
+    res.redirect('/');
+});
 
 
 
