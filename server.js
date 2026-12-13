@@ -44,6 +44,13 @@ app.get(('/cards/new'),(req,res)=>{
     res.render('cards/new.ejs')
 })
 
+app.get(('/cards/:cardId/edit'),async(req,res)=>{
+    const card= await Cards.findById(req.params.cardId)
+    res.render('cards/edit.ejs',{
+        card:card
+    })
+})
+
 app.get(('/cards/:cardId'),async(req,res)=>{
     const card= await Cards.findById(req.params.cardId)
     console.log('req.params: ', req.params.cardId)
@@ -57,29 +64,59 @@ app.delete(('/cards/:cardId'),async (req,res)=>{
     await Cards.findByIdAndDelete(cardid)
     res.redirect('/cards')
 })
-app.post('/cards', async (req, res) => {
-    const packages = [];
 
-    let index = 0;
+app.post('/cards', async (req, res) => {
+    const packages = []
+
+    let index = 0
 
     while (req.body[`packages[${index}][Name]`] !== undefined) {
         packages.push({
             Name: req.body[`packages[${index}][Name]`],
             price: Number(req.body[`packages[${index}][price]`]),
             quantity: Number(req.body[`packages[${index}][quantity]`])
-        });
+        })
 
-        index++;
+        index++
     }
     const newCard = await Cards.create({
         name: req.body.name,
         image: req.body.image,
         packages: packages
-    });
+    })
 
-    console.log(newCard);
-    res.redirect('/');
-});
+    console.log(newCard)
+    res.redirect('/')
+})
+
+app.put('/cards/:cardId', async (req, res) => {
+    const packages = []
+
+    let index = 0
+
+    while (req.body[`packages[${index}][Name]`] !== undefined) {
+        packages.push({
+            Name: req.body[`packages[${index}][Name]`],
+            price: Number(req.body[`packages[${index}][price]`]),
+            quantity: Number(req.body[`packages[${index}][quantity]`])
+        })
+
+        index++
+    }
+
+    const updatedCard = await Cards.findByIdAndUpdate(
+        req.params.cardId,
+        {
+            name: req.body.name,
+            image: req.body.image,
+            packages: packages
+        }
+    )
+
+    console.log(updatedCard)
+
+    res.redirect(`/cards/${req.params.cardId}`)
+})
 
 
 

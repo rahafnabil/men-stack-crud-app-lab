@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Add new card</title>
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h2>Add a new card</h2>
+    <form action="/cards/<%=card._id%>?_method=PUT" method="POST" >
+        <label for="name">Card Name:</label>
+        <input type="text" name="name" id="name" value="<%=card.name%>">
+        <br>
+        <label for="image">Card image:</label>
+        <input type="text" id="image" name="image" value="<%=card.image%>">
+        <h3>Card Packages</h3>
+        <%let packageArr=card.packages%>
+        <div id="packages">
+                <div id="packages-container">
+                    <%packageArr.forEach((package,index)=>{%>
+                        <div class="package-show">
+                            <label for="package-name-<%=index%>">Name: </label>
+                            <input type="text" id="package-name-<%=index%>" name="packages[<%=index%>][Name]" value="<%=package.Name%>"required>
+                            <br>
+                            <label for="package-price-<%=index%>">Price: </label>
+                            <input step="any" type="number" id="package-price-<%=index%>" name="packages[<%=index%>][price]" value="<%=package.price%>" required><span>BHD</span>
+                            <br>
+                            <label for="package-quantity-<%=index%>">Quantity: </label>
+                            <input step="any" type="number" id="package-quantity-<%=index%>" name="packages[<%=index%>][quantity]" value="<%=package.quantity%>"requried>
+                            
+                        </div>
+                    <%})%>
+
+
+                </div>
+                    
+                
+                
+
+            </div>
+            <button type="button" id="addbtn">add package</button>
+            
+        </div>
+        <button type="submit">edit Card</button>
+
+    </form>
+    <script>
+        const addPackageBtn=document.querySelector('#addbtn')
+        const packageCont=document.querySelector('#packages-container')
+        let index=packageCont.childElementCount
+        console.log()
+        
+        addPackageBtn.addEventListener('click',()=>{
+            const packagediv=document.createElement('div')
+            packagediv.className=`package-holder-${index}`
+            packagediv.innerHTML=(`
+                
+                <label for="package-name-${index}">Name:</label>
+                <input type="text" id="package-name-${index}" name="packages[${index}][Name]">
+                <br>
+                <label for="package-price-${index}">Price:</label>
+                <input step="any" type="number" id="package-price-${index}" name="packages[${index}][price]"><span>BHD</span>
+                <br>
+                <label for="package-quantity-${index}">Quantity:</label>
+                <input step="any" type="number" id="package-quantity-${index}" name="packages[${index}][quantity]">
+                <br>
+                <br>`
+            )
+            packageCont.appendChild(packagediv)
+            console.log(index)
+            index++
+            
+        });
+    </script>
+    
+</body>
+</html>

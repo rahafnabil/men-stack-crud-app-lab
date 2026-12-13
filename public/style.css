@@ -1,6 +1,123 @@
-#packages-container{
-    display: flex;
-    flex-direction:row;
-    flex-wrap: wrap;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+
+
+
     
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+h1, h2, h3 {
+    color: #26344a;
+
+
+
+
+}
+nav {
+    background-color: #26344a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+
+
+form {
+    background-color: white;
+    padding: 25px;
+    max-width: 650px;
+    margin: 20px auto;
+    border-radius: 10px;
+
+
+
+
+}
+
+
+
+
+label {
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input {
+    padding: 10px;
+    margin: 8px 0;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #5271b5;
+}
+
+   
+
+
+
+
+
+button {
+    background-color: #5271b5;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+button:hover {
+    background-color: #3d5690;
+}
+img {
+    width: 220px;
+    height: 160px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+
+#packages-container {
+    padding: 10px 0;
+}
+
+.packages-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.package-show,
+#packages-container > div {
+    background-color: #edf1f7;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.package-show h4 {
+    margin-top: 0;
+}
+
+#addbtn {
+    background-color: #37866b;
 }
