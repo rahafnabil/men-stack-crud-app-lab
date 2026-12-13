@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%=card.name%></title>
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <div>
+        <h1><%=card.name%></h1>
+        <img src="<%=card.image%>" alt="<%=card.name%>">
+
+        <h3>available packages:</h3>
+        <%let packageArr=card.packages%>
+        <div>
+            <div class="packages-display">
+                <%packageArr.forEach((package,index)=>{%>
+                    <div class="package-show">
+                        <h4><%=package.Name%></h4>
+                        <p>price: <%=package.price%></p>
+                        <p>units: <%=package.quantity%> Pcs</p>
+                    </div>
+                <%})%>
+            </div>
+            
+        </div>
+    </div>
+    <div id="showBtnHolder">
+        <form action="/cards/<%=card._id%>?_method=DELETE" method="POST">
+            <button type="submit" id="deletebtn" >delete e-card</button>
+        </form>
+        <a href="/cards/:cardId/edit">Edit e-card</a>
+    </div>
+
+    
+</body>
+</html>

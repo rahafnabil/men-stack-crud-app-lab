@@ -46,11 +46,17 @@ app.get(('/cards/new'),(req,res)=>{
 
 app.get(('/cards/:cardId'),async(req,res)=>{
     const card= await Cards.findById(req.params.cardId)
+    console.log('req.params: ', req.params.cardId)
+    console.log('foundcard: ', card)
     res.render('cards/show.ejs',{
         card:card
     })
 })
-
+app.delete(('/cards/:cardId'),async (req,res)=>{
+    const cardid= req.params.cardId
+    await Cards.findByIdAndDelete(cardid)
+    res.redirect('/cards')
+})
 app.post('/cards', async (req, res) => {
     const packages = [];
 
