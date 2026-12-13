@@ -12,7 +12,7 @@ const morgan = require('morgan')
 //
 const methodOverride = require('method-override')
 //
-const Card = require('./models/cards')
+const Cards = require('./models/cards')
 // 
 
 //database connection 
@@ -32,12 +32,23 @@ app.use(methodOverride('_method'))//defining the keyword we are going to use to 
 app.get(('/'),(req,res)=>{
     res.render('home.ejs')
 })
-app.get(('/cards/new'),(req,res)=>{
-    res.render('cards/index.ejs')
+app.get(('/cards'),async(req,res)=>{
+    const allcards= await Cards.find({})
+    console.log(allcards)
+    res.render('cards/index.ejs',{
+        cards:allcards
+    })
 })
 
 app.get(('/cards/new'),(req,res)=>{
     res.render('cards/new.ejs')
+})
+
+app.get(('/cards/:cardId'),async(req,res)=>{
+    const card= await Cards.findById(req.params.cardId)
+    res.render('cards/show.ejs',{
+        card:card
+    })
 })
 
 app.post('/cards', async (req, res) => {
@@ -54,7 +65,7 @@ app.post('/cards', async (req, res) => {
 
         index++;
     }
-    const newCard = await Card.create({
+    const newCard = await Cards.create({
         name: req.body.name,
         image: req.body.image,
         packages: packages

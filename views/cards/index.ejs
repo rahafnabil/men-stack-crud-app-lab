@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('../partials/nav.ejs') %>
+    <h1>All Cards</h1>
+    <%if (cards.length===0){%>
+        <h3>create your first card!</h3>
+    <%}%>
+    <%cards.forEach((card,index)=>{%>
+        <%let packageArr=card.packages%>
+        <div>
+            <a href="cards/:<%=card._id%>">
+                <h3><%=card.name%></h3>
+                <img src="<%=card.image%>" alt="<%=card.name%>">
+                <div class="packages-display">
+                    <%packageArr.forEach((package,index)=>{%>
+                        <div class="package-show">
+                            <h4><%=package.Name%></h4>
+                            <p>price: <%=package.price%></p>
+                            <p>units: <%=package.quantity%> Pcs</p>
+                        </div>
+                    <%})%>
+                </div>
+            </a>
+        </div>
+    <%})%>
+    
+</body>
+</html>
